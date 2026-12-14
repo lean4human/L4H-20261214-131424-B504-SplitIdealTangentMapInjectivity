@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "分量可以为零，且每个元素在直和中有有限支撑。",
+      "clause": "algebra-domain",
+      "conclusion": "对应冻结题面的整数分次含幺 k-代数域。纸面陈述没有指定载体宇宙，冻结目标采用 Type 0。",
+      "definitions": "g i 是 A 的 k-子模，GradedAlgebra 给出与乘法相容的直和分解，且单位元属于度零部分。",
+      "dependencies": "Mathlib 的 Field、Ring、Algebra、Submodule 和 GradedAlgebra。",
+      "hypotheses": "Field k 与 Algebra k A 规定含幺的域代数结构，Ring A 允许非交换乘法，分次指标取全体整数。",
+      "nonvacuity": "标准分次的 k[x] 属于该域。矩阵代数 M₂(k) 全置于度零也满足三项分次条件，体现非交换取值。",
+      "quantifiers": "对 Type 0 中任意的 k、A、相应的域、环和代数结构，以及任意带 GradedAlgebra 实例的 g 全称量化。对源文固定但任取的系数域作外层全称闭包。",
+      "scope_and_credit": "README 第 5 行首句与 Target 第 7–8 行逐字命中。对应论文第 1 页定义 1.1 前的系数域和整数分次约定，并结合第 3 页注 2.3–2.4 的非交换背景。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "消失条件仅检查 i<0，度零由半单条件单独约束。",
+      "clause": "semiconnected-grading",
+      "conclusion": "两个条件合起来恰好是定义 1.1(1) 的半连通性。",
+      "definitions": "子模 ⊥ 只含零。g 0 从分次结构取得含幺子代数的环结构，IsSemisimpleRing 对此环断言半单性。",
+      "dependencies": "分次诱导的度零环结构、子模底元和 IsSemisimpleRing。",
+      "hypotheses": "负度消失和度零半单是依次给出的两个前提。条件允许 A₀ 与系数域有不同结构。",
+      "nonvacuity": "当度零部分为 k 或有限个 k 的直积时，度零半单条件成立。",
+      "quantifiers": "对已经给定的 g，逐一要求每个负整数度的分量为零，并断言该分次的度零环半单。",
+      "scope_and_credit": "README 第 21 行首句与 Target 第 9–10 行逐字命中。半连通性的措辞和范围归于论文定义 1.1(1)。https://arxiv.org/pdf/2609.03288v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 A₁=0 时，生成条件等价于 A=A₀。",
+      "clause": "standard-generation",
+      "conclusion": "此式实现定义 1.1(2)。任意次数至少二的齐次项可由至少两个度一因子的词线性张成，度零因子可乘入相邻度一因子。由此 A₊² 等于次数至少二的部分。",
+      "definitions": "将 g 0 与 g 1 强制转换为 A 的元素集合后取并，Algebra.adjoin 给出包含这个并集的最小 k-子代数。",
+      "dependencies": "Algebra.adjoin、子代数顶元以及乘积次数相加。论文注 2.1 给出 A₊ 的幂所对应的度数截断。",
+      "hypotheses": "等于 ⊤ 表示生成全代数。因为两个分量均可参与生成，描述适用于非交换乘积。",
+      "nonvacuity": "自由结合代数按词长分次时，单位元及各生成字母分别位于度零、度一，全体词由它们生成。",
+      "quantifiers": "对每个给定的分次，要求其度零和度一部分联合生成整个 A。",
+      "scope_and_credit": "README 第 21 行第二句与 Target 第 11 行逐字命中。归于定义 1.1(2)，正次理想平方的说明见注 2.1。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "负度零子模自动有限，度零和度一仍需满足局部有限条件。",
+      "clause": "local-finiteness",
+      "conclusion": "逐次有限维与定义 1.1(3) 一致，并使关于 A₁ 的满射可用有限维秩－零度定理比较维数。",
+      "definitions": "Module.Finite k (g i) 表示 g i 作为 k-模有限生成。由于 k 是域，有限生成等价于有限维。",
+      "dependencies": "域上有限维与有限生成的等价，以及有限维线性映射的秩－零度定理。",
+      "hypotheses": "该条件逐个分量适用，允许整体代数为无限维。",
+      "nonvacuity": "k[x] 的非负度分量各为一维，整环作为 k-向量空间为无限维。",
+      "quantifiers": "对每个 i∈ℤ 分别量化有限性，包括度零和度一。",
+      "scope_and_credit": "README 第 21 行第三句与 Target 第 12 行逐字命中。局部有限性取自定义 1.1(3)。https://arxiv.org/pdf/2609.03288v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 J=0 时，q₀ 双射恰要求 A=A₀。一般的 J 可以同时包含不同次数的项。",
+      "clause": "split-ideal",
+      "conclusion": "Lean 限定的 J 恰为定义 4.1 的分裂双边理想。双射证明是同一规范同态的性质，任取此证明不会引入额外的分裂选择。",
+      "definitions": "在非交换 Ring A 中，[J.IsTwoSided] 补足右乘封闭。inc 是度零包含，q 是规范商映射，q₀=q∘inc 是 k-代数同态。",
+      "dependencies": "Ideal.IsTwoSided、Ideal.Quotient.mkₐ、度零子代数包含以及双射代数同态的同构构造。",
+      "hypotheses": "q₀ 的双射性等价于它为代数同构。此条件给出相对于固定分次的分裂，允许非齐次理想。商维数等于度零维数是分裂的推论。",
+      "nonvacuity": "对任意合格分次，A₊ 的商由度零投影识别为 A₀，因此 A₊ 总是分裂。",
+      "quantifiers": "在上述分次前提下任取 J : Ideal A 及其双边性，再对规范复合的双射证明 hsplit 全称量化，相当于以该双射为前提。",
+      "scope_and_credit": "README 第 21 行的分裂假设句与 Target 第 13–17 行逐字命中。理想的双边性也见 README 第 5 行。对应定义 4.1 所指的规范映射。https://arxiv.org/pdf/2609.03288v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 J=A₊ 时，π 是度零投影，故正次分量上的回缩值为零。",
+      "clause": "canonical-retraction",
+      "conclusion": "π 实现 π_J=(q_J∘ι₀)⁻¹∘q_J。对每个 m∈A₁，π(m−inc(π(m)))=π(m)−π(m)=0，因此差值属于 J。",
+      "definitions": "AlgEquiv.ofBijective q₀ hsplit 将 q₀ 包装成代数同构。其逆的代数同态与 q 复合给出 π。inc 将 π 的值由 g 0 送回 A。",
+      "dependencies": "代数同态的复合、双射同态的逆、商映射的核与回缩恒等式。",
+      "hypotheses": "q₀ 的双射确保存在唯一逆同态。π∘inc=id，因为 q∘inc=q₀。由于 q₀ 的逆是单射，ker π=ker q=J。",
+      "nonvacuity": "在 k[x] 中对 J=(x−1)，π 把 x 送到 1，差值为 x−1。",
+      "quantifiers": "对每组满足分裂条件的 A、g、J 及 hsplit 确定同一个回缩。",
+      "scope_and_credit": "README 第 5 行从 Write 开始的整句与 Target 第 14–18 行逐字命中，回缩和核对应定义 4.1 及注 4.2。https://arxiv.org/pdf/2609.03288v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 J²=0，两个商中的相等条件都退化为代表元相等。一般情形下，命题 4.4 对原代数中差值映射的单射性允许取商后出现新核。",
+      "clause": "tangent-map",
+      "conclusion": "Lean 的函数是 ι∘ψ̄_J。若 ψ̄_J 单射，复合因 ι 单射而单射。若复合单射，ψ̄_J 的等像经 ι 仍等像，所以 ψ̄_J 也单射。",
+      "definitions": "函数项以 m↦m−inc(π(m)) 为代表元，再用 Ideal.Quotient.mkₐ k (J ^ 2) 取其在 A/J² 中的类。J² 由 J 的元素两两乘积生成。",
+      "dependencies": "定义 4.3 的差值映射、命题 4.4 的落点、理想乘法及模理想平方的相等判据。",
+      "hypotheses": "差值 d(m) 属于 J，而双边理想的平方 J² 包含于 J。故自然映射 ι 从 J/J² 到 A/J² 由同一个代表元给出。任取 u、v∈J，在这两个商中其类相等均等价于 u−v∈J²，因此 ι 单射。",
+      "nonvacuity": "对 k[x] 的正次理想 J=(x)，x 在切商及 A/(x²) 中给出非零类，两个公式取到同一个代表元。",
+      "quantifiers": "对每个分裂 J 和每个 m∈g 1，以同一 π 和同一理想平方取差值的陪集。",
+      "scope_and_credit": "README 第 7–9 行的显示公式与 Target 第 19–21 行逐字命中。原代数中的差值映射归于定义 4.3，进入切商的映射见命题 4.5。https://arxiv.org/pdf/2609.03288v1#page=4 https://arxiv.org/pdf/2609.03288v1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 A₁ 为零时单射自动成立。对 J=A₊，切映射由标准分次给出同构。对命题 4.7 的同构搬运理想，同构性来自双向维数比较。",
+      "clause": "injectivity",
+      "conclusion": "冻结目标断言切映射单射。对这条有限维满射，单射当且仅当 dimₖ(J/J²)=dimₖ(A₁)=dimₖ(A₊/A₊²)。命题 4.7 的维数比较需要双向搬运，属于 README 第 13 行所述的专门情形。",
+      "definitions": "m↦m−ι₀π_J(m) 为 A₀-双模同态，因为 π_J 固定 A₀。模 J² 后仍为双模同态。由标准分次，A₊/A₊²≅A₁。",
+      "dependencies": "命题 4.5 的满射、注 2.1 的正次理想平方描述、有限维秩－零度定理。纸笔反例使用齐次商分次与在点处的求值同态。",
+      "hypotheses": "命题 4.5 的满射性由 A₀∪A₁ 生成而得。差值生成 J 作为双边理想，模 J² 后可将差值两边的系数换成其回缩值，再用双模线性得到满射。由 A₁ 有限维，满射的切商亦有限维。",
+      "nonvacuity": "纸笔反例取 A=k[x,y]/(xy) 并令 x、y 为一次。此时 A₀=k，各次分量有限维，且由 x、y 生成。取 J=(x−1,y)，即在 (1,0) 求值的核，故 q₀ 为同构。设 x=0 得到映射至 k[y]，可见 y≠0。π_J(y)=0，且 (x−1)y=−y∈J²，于是 y 与 0 同像。模 J² 后，J 的生成元 x−1 与 y 的系数可取在 (1,0) 处的值，所以切商由 x−1 的类张成。设 y=0 得到至 k[x] 的映射，将 J² 送到 (x−1)²，而 x−1 的像不在该平方理想中。故 J/J² 为一维，A₊/A₊² 为二维。",
+      "quantifiers": "对每组满足前提的 k、A、g、J 及 hsplit，Function.Injective 要求任意两项 m、m′ 在模 J² 的差值映射下同像时 m=m′。",
+      "scope_and_credit": "README 第 11 行与 Target 第 20–21 行逐字命中。一般问题归于 Dramburg 的注 4.6(2)，已证特例归于其命题 4.7。纸笔反例由先前固定语料评审记录，归功见来源完整性论证。https://arxiv.org/pdf/2609.03288v1#page=2 https://arxiv.org/pdf/2609.03288v1#page=5 https://arxiv.org/pdf/2609.03288v1#page=6",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5af09eacb892ab3de0225ed0f3ff94b6a50a59698f29fc5d017b36bac3814706",
+  "repository": "lean4human/L4H-20261214-131424-B504-SplitIdealTangentMapInjectivity",
+  "reviewer_operation": "site-review-adEFZaMOGpf9AN1aGUBfHD_Bs6ORJMYiM-RcaLAsms0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-131424-B504-SplitIdealTangentMapInjectivity。管理详情和评审信封均给出登记修订 1、冻结提交 0a977fe9913180a00b598d1f38aaa101ec55efe5 及同一目标摘要。冻结 README 的 SHA-256 为 ae845d8b70c877a3504d35dde1d3a113101c8d0fdb2b6d40652582942036e9fe，其标题、题面、来源、假设与登记的英文正文、英文翻译镜像及修订发布请求逐字一致。中文题面见登记和业务请求，两处逐字一致。冻结 Target 的 UTF-8 字节含末尾换行，与修订件和两份解码后的 leanStatement 一致，SHA-256 为 c909d6f5cca70b89a1bfa92cf796b0c892633024acc03223ee52e0424a50efb1。修订件的目标、发布请求和公式报告的摘要均与 SHA256SUMS 一致。旧稿的 noncomputable section 已改为声明级 noncomputable def，命题体逐字一致。八组引文分别在冻结 README 与 Target 中逐字连续且唯一命中。\n\n固定 PDF 的 SHA-256 为 f1dff9a9f6decb301ce097bd319c2085f553e5e92f7dddafff63e772db41816e。首页署名 Darius Dramburg，固定版本为 arXiv:2609.03288v1，DOI 10.48550/arXiv.2609.03288，首页归档标记为 2026-09-03，稿内 Date 为 2026-09-04。登记的 open-as-of 日期采用归档标记。PDF 和印刷第 5 页注 4.6(2) 一段的数学排印转写为 “So far, all computations happened inside $A$, and we do not know whether $\\overline{\\psi}_J$ has to be injective as well, i.e. we do not have equality of tangent dimensions for $A_+$ and $J$. To achieve this, we have to consider the case $J=I=\\phi^{-1}(B_+)$, and use that $\\phi$ is an isomorphism to play the argument backwards to prove injectivity of $\\overline{\\psi}_I$.” 冻结题面把第一句的普遍问题写为闭合正向断言，并把第二句所指的特例交代在题面第 13 行。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=5\n\n归功与五条登记引用相符。Darius Dramburg 是论文唯一署名作者及注 4.6(2) 的提问者。第 1 页定义 1.1 给出三项分次条件，第 4 页定义 4.1、4.3 和命题 4.4 给出分裂、回缩及映入 A 的差值，第 5 页命题 4.5 证明模平方后满射。第 6 页命题 4.7 使用满足三项条件的两个分次代数和底层代数同构 φ，在两个方向上比较切维数。由 φ 识别 I/I² 与 B₊/B₊²、K/K² 与 A₊/A₊²，再用两个满射得到 dimₖ A₁≥dimₖ B₁≥dimₖ A₁。两边均为有限维，所以两条切映射是各自度零环上的双模同构。这项特例保留在题面背景中。第 9 页问题 6.1 的方向是由商维数相等能否推出分裂，其量词及结论与本题有别。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=4 https://arxiv.org/pdf/2609.03288v1#page=5 https://arxiv.org/pdf/2609.03288v1#page=6 https://arxiv.org/pdf/2609.03288v1#page=9\n\n审计支持来源与冻结陈述的对应关系，范围为静态语义和本地证据。逐条审计中的 A=k[x,y]/(xy) 纸笔反例由先前固定语料评审记录，本次复核了该反例的分次、分裂与非零核。登记的开放状态引文记录 v1 的提问历史。固定材料中没有本题 Lean 反证回执。 /private/tmp/lean4human-trureturing-import.kWL1868m/sshx-runs-0777/b3c8b11d180ea0103736c1c1/attempt-1/result.json\n\n格式沿用 Daugherty Conjecture 6.2 的已接受本地样本。其 disclosure.json 记录 POST /api/v1/admin/problems/{id}/review 的 accepted 和 HTTP 200，after.json 记录 submitted。对样本请求去除 agentDisclosure 后按键排序并以紧凑 UTF-8 JSON 序列化，SHA-256 与回执的 requestDigest 一致。样本 response.json 的 body 用同样方式序列化，亦与 responseDigest 一致。本证据沿用该样本的字段层次、双语纯文字 reading、逐字条款与逐条审计结构。",
+  "source_digest": "ae845d8b70c877a3504d35dde1d3a113101c8d0fdb2b6d40652582942036e9fe",
+  "target_id": "proposition"
+}
