@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c909d6f5cca70b89a1bfa92cf796b0c892633024acc03223ee52e0424a50efb1",
-      "source": {
-        "revision": "0a977fe9913180a00b598d1f38aaa101ec55efe5",
-        "path": "README.md",
-        "sha256": "ae845d8b70c877a3504d35dde1d3a113101c8d0fdb2b6d40652582942036e9fe",
-        "authors": [
-          "Darius Dramburg"
-        ],
-        "locator": "§4, Remark 4.6(2), printed p. 5 (PDF p. 5), immediately after Proposition 4.5.",
-        "prior_credit": "Darius Dramburg raised the question in Remark 4.6(2). Proposition 4.5 proves surjectivity for every split ideal. Proposition 4.7 proves that the tangent maps of the pullback and image of the positive-degree ideals are bimodule isomorphisms under an isomorphism of the underlying algebras, each with a locally finite, standard, semiconnected grading."
-      },
       "reading": {
         "en": {
           "statement": "Let $k$ be any field, and let $A=\\bigoplus_{i\\in\\mathbb{Z}}A_i$ be a locally finite, standard graded, semiconnected unital $k$-algebra, allowing noncommutative multiplication. Let $J$ be a two-sided ideal split with respect to this grading. Write $q_J:A\\to A/J$ for the quotient map and $\\iota_0:A_0\\hookrightarrow A$ for the inclusion, and set $\\pi_J=(q_J\\circ\\iota_0)^{-1}\\circ q_J$, with values viewed in $A_0\\subseteq A$. Consider the tangent map\n\n$$\n\\overline{\\psi}_J:A_1\\longrightarrow J/J^2,\\qquad m\\longmapsto (m-\\pi_J(m))+J^2\n$$\n\nProposition 4.5 shows that this is a surjective $A_0$-bimodule map. Must it also be injective for every such $A$ and $J$? For the positive-degree ideal $A_+=\\bigoplus_{i>0}A_i$, standard grading gives $A_+/A_+^2\\cong A_1$. By local finiteness and surjectivity, the question is equivalent to asking whether $\\dim_k(J/J^2)=\\dim_k(A_+/A_+^2)$ always holds.\n\nProposition 4.7 treats the case of another locally finite, standard graded, semiconnected $k$-algebra $B=\\bigoplus_{i\\in\\mathbb{Z}}B_i$ with positive-degree ideal $B_+=\\bigoplus_{i>0}B_i$ and an isomorphism $\\phi:A\\to B$ of the underlying $k$-algebras. Then $I=\\phi^{-1}(B_+)$ and $K=\\phi(A_+)$ are split ideals in $A$ and $B$, respectively. By applying the surjectivity argument in both directions, the paper obtains the bimodule isomorphisms $\\overline{\\psi}_I:A_1\\to I/I^2$ and $\\overline{\\psi}_K:B_1\\to K/K^2$ over $A_0$ and $B_0$, respectively.",
@@ -35,7 +23,43 @@
           "title": "Dramburg 关于分裂理想的切映射是否单射的问题",
           "value": "本题询问每个分裂理想的切维数是否都等于正次理想的切维数。形式化目标检验原文已证为满射的切映射是否也为单射。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "正次理想 A₊ 本身分裂，其回缩为度零投影，切映射由标准分次给出同构。若 A₁ 为零，标准生成使 A=A₀，此时分裂条件强制 J=0，切映射在零域上单射。",
+        "correspondence": {
+          "conclusion": "普遍正向断言是切映射单射。由命题 4.5 和局部有限性，这等价于分裂理想与正次理想的切维数相等。https://arxiv.org/pdf/2609.03288v1#page=5",
+          "correspondence": "Lean 以度零商复合的双射构造其逆同构，再将差值送入 A/J²。差值属于 J，而 J/J² 到 A/J² 的自然映射为单射，所以两个陪域给出相同的单射条件。目标只量化一个分次代数及其任意分裂双边理想。",
+          "definitions": "定义 1.1 给出半连通、标准分次和局部有限。定义 4.1 和注 4.2 给出规范商复合及其诱导的回缩。定义 4.3 和命题 4.4 给出原代数中的差值映射。命题 4.5 给出模理想平方的切映射及其满射性。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=4 https://arxiv.org/pdf/2609.03288v1#page=5",
+          "hypotheses": "对任取的系数域和含幺代数，先固定满足三项条件的整数分次，再任取双边理想，并要求度零包含与规范商映射的复合为代数同构。分裂允许理想非齐次。命题 4.7 的另一个代数及底层代数同构属于该命题特例的前提。https://arxiv.org/pdf/2609.03288v1#page=4 https://arxiv.org/pdf/2609.03288v1#page=6",
+          "reviewer": "site-review-adEFZaMOGpf9AN1aGUBfHD_Bs6ORJMYiM-RcaLAsms0",
+          "scope": "根据本地冻结 README、Target、登记详情、候选修订和固定 PDF 核对题面、量词及归功。Lean 部分是静态语义核对。开放状态引文采用 arXiv v1 归档日，纸笔反例的来源另见审计。",
+          "source_statement": "Darius Dramburg，《Isomorphisms of graded semiconnected algebras》，arXiv:2609.03288v1，第 4 节注 4.6(2)，印刷与 PDF 页码均为第 5 页，紧接命题 4.5。冻结 README 第 5–11 行陈述一般问题，第 13 行交代命题 4.7 的特例，第 17 行列出出处，第 21 行展开假设。https://arxiv.org/pdf/2609.03288v1#page=5"
+        },
+        "dependencies": "冻结目标只导入 Mathlib，使用分次代数、半单环、代数生成、有限模、双边理想商与代数同构。命题 4.5 和注 2.1 支持维数表述，命题 4.7 支持同构搬运特例。静态对应只需理想平方包含于理想及自然映射对相等的反映。",
+        "domains": "载体 k 与 A 由 Lean 固定在 Type 0。k 为域，A 为可非交换的含幺 k-代数，g 是由 k-子模构成的整数分次，J 为双边理想。有限性逐个分量要求，并允许代数有无限多个非零分量。",
+        "evidence": {
+          "audit_sha256": "bb941edce367d6197cd15bd7672197e800f834c2c2f423318d9737016bc705dc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5af09eacb892ab3de0225ed0f3ff94b6a50a59698f29fc5d017b36bac3814706"
+        },
+        "nonvacuity": "多项式代数 k[x] 的标准分次以及在 1 处求值的核 (x−1) 提供非齐次分裂理想。A₁ 中的 x 映到非零类 (x−1)+(x−1)²。",
+        "preparer": "site-publication-0a977fe9913180a00b598d1f38aaa101ec55efe5",
+        "reviewer": "site-review-adEFZaMOGpf9AN1aGUBfHD_Bs6ORJMYiM-RcaLAsms0",
+        "source_sha256": "ae845d8b70c877a3504d35dde1d3a113101c8d0fdb2b6d40652582942036e9fe",
+        "target_digest": "c909d6f5cca70b89a1bfa92cf796b0c892633024acc03223ee52e0424a50efb1"
+      },
+      "source": {
+        "authors": [
+          "Darius Dramburg"
+        ],
+        "locator": "§4, Remark 4.6(2), printed p. 5 (PDF p. 5), immediately after Proposition 4.5.",
+        "path": "README.md",
+        "prior_credit": "Darius Dramburg raised the question in Remark 4.6(2). Proposition 4.5 proves surjectivity for every split ideal. Proposition 4.7 proves that the tangent maps of the pullback and image of the positive-degree ideals are bimodule isomorphisms under an isomorphism of the underlying algebras, each with a locally finite, standard, semiconnected grading.",
+        "revision": "0a977fe9913180a00b598d1f38aaa101ec55efe5",
+        "sha256": "ae845d8b70c877a3504d35dde1d3a113101c8d0fdb2b6d40652582942036e9fe"
+      },
+      "state": "ready",
+      "target_digest": "c909d6f5cca70b89a1bfa92cf796b0c892633024acc03223ee52e0424a50efb1"
     }
   }
 }
